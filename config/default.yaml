@@ -1,0 +1,43 @@
+# Default configuration for the Custom Task Extension workflow.
+#
+# This file documents the parameters that can be customized when
+# registering custom sensors, measures, and actions. The actual
+# injection of custom components into Habitat's Hydra config is
+# done programmatically in the entry-point scripts.
+
+# ─── Custom sensors ─────────────────────────────────────────────
+sensors:
+  agent_position_sensor:
+    type: agent_position_sensor
+
+  proximity_sensor:
+    type: proximity_sensor
+    max_range: 50.0           # Clamp distance above this value
+
+# ─── Custom measures ────────────────────────────────────────────
+measures:
+  episode_info:
+    type: EpisodeInfoMeasure
+    VALUE: -1                 # Custom integer injected into metrics
+
+  path_length:
+    type: PathLengthMeasure
+
+# ─── Custom actions ─────────────────────────────────────────────
+actions:
+  strafe_left:
+    type: StrafeLeft
+    move_amount: 0.25         # Meters per strafe step
+    noise_amount: 0.0         # Max random noise on movement
+
+  strafe_right:
+    type: StrafeRight
+    move_amount: 0.25
+    noise_amount: 0.0
+
+# ─── Environment settings ──────────────────────────────────────
+environment:
+  # Habitat base config to extend (relative to habitat-lab configs dir)
+  base_config: benchmark/nav/pointnav/pointnav_habitat_test.yaml
+  num_steps: 10
+  num_episodes: 1

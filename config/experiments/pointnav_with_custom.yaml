@@ -1,0 +1,36 @@
+# Experiment: PointNav with all custom components enabled.
+#
+# Extends the default config with strafe actions enabled and
+# a higher episode count for more thorough testing.
+
+sensors:
+  agent_position_sensor:
+    type: agent_position_sensor
+
+  proximity_sensor:
+    type: proximity_sensor
+    max_range: 100.0
+
+measures:
+  episode_info:
+    type: EpisodeInfoMeasure
+    VALUE: 42
+
+  path_length:
+    type: PathLengthMeasure
+
+actions:
+  strafe_left:
+    type: StrafeLeft
+    move_amount: 0.25
+    noise_amount: 0.05
+
+  strafe_right:
+    type: StrafeRight
+    move_amount: 0.25
+    noise_amount: 0.05
+
+environment:
+  base_config: benchmark/nav/pointnav/pointnav_habitat_test.yaml
+  num_steps: 50
+  num_episodes: 5
